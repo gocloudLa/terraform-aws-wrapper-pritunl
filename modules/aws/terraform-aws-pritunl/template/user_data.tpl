@@ -32,13 +32,28 @@ sudo systemctl enable pritunl mongod
 
 sudo apt -y install cron
 
-nc -zv localhost 443
-while [ $? -ne 0 ]; do
-  sleep 30
-  nc -zv localhost 443
+for i in $(seq 1 60); do
+  [ -f /etc/pritunl.conf ] && break
+  sleep 5
 done
 
-/usr/bin/curl -Lkv -X PUT -H "content-type:application/json" -d '{"setup_key":"'"$(sudo pritunl setup-key)"'","mongodb_uri":"mongodb://localhost:27017/pritunl"}' "https://${domain}/setup/mongodb" 
+sudo systemctl stop pritunl
+python3 - << 'PYEOF'
+import json
+path = "/etc/pritunl.conf"
+with open(path) as f:
+    conf = json.load(f)
+conf["mongodb_uri"] = "mongodb://localhost:27017/pritunl"
+with open(path, "w") as f:
+    json.dump(conf, f, indent=4)
+    f.write("\n")
+PYEOF
+
+for i in $(seq 1 60); do
+  nc -z localhost 27017 && break
+  sleep 5
+done
+sudo systemctl start pritunl
 
 # sudo pritunl default-password > /root/pass-admin.txt
 

@@ -26,7 +26,7 @@ module "wrapper_pritunl" {
     #   },
     #   {
     #     from_port   = 10000
-    #     to_port     = 16999
+    #     to_port     = 19999
     #     protocol    = "udp"
     #     description = "Pritunl"
     #     cidr_blocks = "0.0.0.0/0"
