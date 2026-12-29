@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/gocloudLa/terraform-aws-wrapper-pritunl/compare/v1.1.0...v1.1.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **module:** change user data for mongo uri & change sg port to 19999 ([#16](https://github.com/gocloudLa/terraform-aws-wrapper-pritunl/issues/16)) ([f0d1961](https://github.com/gocloudLa/terraform-aws-wrapper-pritunl/commit/f0d19611e7828676d14215da4666ea4a62987f86))
+
 ## [1.1.0](https://github.com/gocloudLa/terraform-aws-wrapper-pritunl/compare/v1.0.2...v1.1.0) (2026-08-28)
 
 
